@@ -1,0 +1,22 @@
+node_modules/
+dist/
+coverage/
+*.log
+
+# Secrets and credentials: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*client_secret*.json
+*oauth*.json
+*token*.json
+!package.json
+!package-lock.json
+!tsconfig.json
+service-account*.json
+.secrets/

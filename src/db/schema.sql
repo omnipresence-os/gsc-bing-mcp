@@ -1,0 +1,10 @@
+-- Reference copy of the full schema. The source of truth is src/db/migrations/*.sql,
+-- applied in order at boot by src/db/index.ts (tracked in schema_migrations).
+-- Tables:
+--   users            one row per Google account that signed in
+--   provider_tokens  encrypted upstream credentials (provider = google | bing)
+--   oauth_clients    MCP clients from dynamic client registration
+--   auth_requests    pending browser flows (authorize, scope upgrade, Bing connect)
+--   auth_codes       single-use authorization codes (hashed)
+--   access_tokens    access and refresh tokens issued to MCP clients (hashed)
+-- See migrations/001_init.sql for the DDL.
