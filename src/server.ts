@@ -20,7 +20,7 @@ import { bingRedirectUri } from "./auth/bing.js";
 import { safeEqualHex, hashToken } from "./auth/crypto.js";
 import { errInfo, log } from "./log.js";
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.0.1";
 
 /** Fields of the `server_started` boot line. Flags only, never values of secrets. */
 export function bootFields(cfg: Config) {
@@ -168,7 +168,7 @@ export function createApp({ cfg, db, fetchFn = fetch }: AppDeps): App {
       page(
         cfg.brandName,
         `<p>A remote MCP server for Google Search Console and Bing Webmaster Tools. Add <code>${esc(mcpUrl(cfg.baseUrl))}</code> as a custom connector in Claude, ChatGPT, Cursor or any MCP client, then sign in with Google.</p>
-<p><a href="https://github.com/boshify/gsc-bing-mcp">Documentation and source code</a></p>`,
+<p><a href="https://github.com/omnipresence-os/gsc-bing-mcp">Documentation and source code</a></p>`,
         cfg.brandName,
       ),
     );

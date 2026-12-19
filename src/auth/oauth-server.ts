@@ -70,7 +70,7 @@ export function authorizationServerMetadata(cfg: Config) {
     code_challenge_methods_supported: ["S256"],
     token_endpoint_auth_methods_supported: ["none", "client_secret_post", "client_secret_basic"],
     scopes_supported: MCP_SCOPE.split(" "),
-    service_documentation: "https://github.com/boshify/gsc-bing-mcp",
+    service_documentation: "https://github.com/omnipresence-os/gsc-bing-mcp",
   };
 }
 
@@ -84,7 +84,7 @@ export function protectedResourceMetadata(cfg: Config, endpointPath: string = MC
     authorization_servers: [cfg.baseUrl],
     bearer_methods_supported: ["header"],
     scopes_supported: MCP_SCOPE.split(" "),
-    resource_documentation: "https://github.com/boshify/gsc-bing-mcp",
+    resource_documentation: "https://github.com/omnipresence-os/gsc-bing-mcp",
   };
 }
 

@@ -33,7 +33,7 @@ Researched 2026-12-17 from Google's own pages. States: HAVE / MISSING / UNKNOWN 
 - [x] Limited Use disclosure text: HAVE in PRIVACY.md line 42 ("...adheres to the Google API Services User Data Policy, including the Limited Use requirements"). Must be public on the web (homepage, privacy page or public FAQ). Limited Use applies to sensitive and restricted scopes. https://support.google.com/cloud/answer/13463817 , https://developers.google.com/terms/api-services-user-data-policy
 - [ ] Privacy policy covers: no transfer except to provide features, no human reading except stated exceptions, no ads use, data secure in transit and at rest: UNKNOWN (check PRIVACY.md against the policy). https://developers.google.com/terms/api-services-user-data-policy
 - [ ] Terms of service URL: MISSING hosted (TERMS.md exists in repo). Required for all External production apps. https://support.google.com/cloud/answer/15549049 , https://developers.google.com/identity/protocols/oauth2/policies
-- [x] Public source (github.com/boshify/gsc-bing-mcp): HAVE (2026-12-19). The deploy repo stays private. Not a Google requirement; only supports the homepage. N/A
+- [x] Public source (github.com/omnipresence-os/gsc-bing-mcp): HAVE (2026-12-19). The deploy repo stays private. Not a Google requirement; only supports the homepage. N/A
 
 ## Submission
 

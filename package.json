@@ -1,6 +1,6 @@
 {
   "name": "gsc-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Google Search Console and Bing Webmaster Tools MCP server for Claude, ChatGPT, Cursor and any MCP client. Remote OAuth, every API method as a tool, plus SEO analysis tools.",
   "main": "dist/index.js",
   "type": "module",
@@ -31,7 +31,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/boshify/gsc-bing-mcp"
+    "url": "https://github.com/omnipresence-os/gsc-bing-mcp"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

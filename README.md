@@ -315,7 +315,7 @@ Create a Postgres database. Tables are created on boot. Generate the encryption 
 **Docker:**
 
 ```bash
-git clone https://github.com/boshify/gsc-bing-mcp.git
+git clone https://github.com/omnipresence-os/gsc-bing-mcp.git
 cd gsc-mcp
 docker build -t gsc-mcp .
 docker run -p 3000:3000 --env-file .env gsc-mcp
@@ -410,7 +410,7 @@ Project layout: `src/server.ts` (HTTP and MCP), `src/auth/` (OAuth server, Googl
 
 ### Releasing to the public repository
 
-The hosted server deploys from a private repository. The public repository, [github.com/boshify/gsc-bing-mcp](https://github.com/boshify/gsc-bing-mcp), receives a copy of the tree for each release, never a push of history:
+The hosted server deploys from a private repository. The public repository, [github.com/omnipresence-os/gsc-bing-mcp](https://github.com/omnipresence-os/gsc-bing-mcp), receives a copy of the tree for each release, never a push of history:
 
 ```bash
 # from a clean checkout of the private repo, at the commit to release

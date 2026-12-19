@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-17
 
-This policy covers the hosted GSC Bing MCP server at `mcp.getomnipresence.com`, operated by Omnipresence ("we"). The server's source code is public at https://github.com/boshify/gsc-bing-mcp, so you can check every statement below against the code. If you self-host, you are the operator and this policy does not apply to your instance.
+This policy covers the hosted GSC Bing MCP server at `mcp.getomnipresence.com`, operated by Omnipresence ("we"). The server's source code is public at https://github.com/omnipresence-os/gsc-bing-mcp, so you can check every statement below against the code. If you self-host, you are the operator and this policy does not apply to your instance.
 
 ## What the service does
 
@@ -73,4 +73,4 @@ We will update this page and its date when the policy changes. Material changes 
 
 ## Contact
 
-Privacy questions or requests: open an issue at https://github.com/boshify/gsc-bing-mcp/issues (do not include personal data in a public issue), or use the contact page at https://getomnipresence.com.
+Privacy questions or requests: open an issue at https://github.com/omnipresence-os/gsc-bing-mcp/issues (do not include personal data in a public issue), or use the contact page at https://getomnipresence.com.
