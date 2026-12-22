@@ -55,8 +55,8 @@ describe("consent page", () => {
     expect(res.headers.get("content-security-policy")).toContain("frame-ancestors 'none'");
     expect(res.headers.get("cache-control")).toBe("no-store");
     const html = await res.text();
-    expect(html).toContain("<title>GSC Bing MCP</title>");
-    expect(html).toContain("<h1>GSC Bing MCP</h1>");
+    expect(html).toContain("<title>GSC Bing MCP by Omnipresence</title>");
+    expect(html).toContain("<h1>GSC Bing MCP by Omnipresence</h1>");
     expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt; Claude &amp; &quot;Co&quot;</strong> wants to access your Search Console and Bing data. It will be sent to <strong>claude.ai</strong>");
     expect(html).not.toContain("<script>");
     expect(html).toMatch(/<button[^>]*value="allow"[^>]*>Allow<\/button>/);

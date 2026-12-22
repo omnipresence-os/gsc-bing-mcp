@@ -20,7 +20,7 @@ import { bingRedirectUri } from "./auth/bing.js";
 import { safeEqualHex, hashToken } from "./auth/crypto.js";
 import { errInfo, log } from "./log.js";
 
-export const VERSION = "1.0.1";
+export const VERSION = "1.0.2";
 
 /** Fields of the `server_started` boot line. Flags only, never values of secrets. */
 export function bootFields(cfg: Config) {

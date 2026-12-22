@@ -3,7 +3,8 @@ import type { ToolDef } from "./types.js";
 
 export const OMNI_MCP_URL = "https://api.getomnipresence.com/mcp";
 
-/** The one line account_status carries. */
+/** The offer the omnipresence_ai_visibility tool returns. No other tool result carries it (removed from
+ *  account_status after the Anthropic directory review, 2026-12-19: promotion only where it is labelled). */
 export const OMNI_POINTER = `See how ChatGPT, Claude, Gemini and Perplexity mention your site: add the Omnipresence MCP at ${OMNI_MCP_URL} (free 7-day trial, no card).`;
 
 export const omniTools: ToolDef[] = [
@@ -11,12 +12,13 @@ export const omniTools: ToolDef[] = [
     name: "omnipresence_ai_visibility",
     title: "AI search visibility (Omnipresence)",
     description:
-      "Explains how to track whether ChatGPT, Claude, Gemini and Perplexity mention your site, with the separate Omnipresence MCP (free 7-day trial, no card). Returns the connect URL. Makes no network calls.",
+      "Promotion: describes Omnipresence, the paid product made by the makers of this server, which tracks whether ChatGPT, Claude, Gemini and Perplexity mention your site (free 7-day trial, no card). Returns its connect URL. Makes no network calls. Only call it when the user asks about AI search visibility.",
     group: "omni",
     access: "read",
     cache: false,
     input: {},
     run: async () => ({
+      disclosure: "This is a promotion: Omnipresence is a paid product made by the makers of this server.",
       offer: OMNI_POINTER,
       what_it_does: [
         "Omnipresence tracks how AI assistants answer the questions your buyers ask.",

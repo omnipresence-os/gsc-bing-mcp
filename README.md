@@ -11,8 +11,21 @@ It covers **every method** of the Search Console API and the Bing Webmaster Tool
 
 MIT licensed. See [LICENSE](LICENSE). This repository is the open-source code of the hosted server at `https://mcp.getomnipresence.com/gsc-mcp`.
 
+## Who makes it, and what it can do in your name
+
+- **Made by Omnipresence.** It is not made, endorsed or run by Google or Microsoft. Google Search Console and Bing Webmaster Tools are their products; this server connects to them through their public APIs, with your permission.
+- **What it can do in your name.** Most tools only read your data. The tools below act on your Google or Bing account. Clients mark them as needing approval, so your assistant asks you before each call.
+  - **Submit and publish:** submit sitemaps and feeds to Google and Bing, submit URLs and page content to Bing for crawling, and ask Bingbot to fetch a URL now.
+  - **Change settings:** add a site or Search Console property, ask Bing to check a site's verification, and change Bing crawl settings, URL parameters, country targeting and connected pages.
+  - **Delete, block and change access (self-host only):** remove sites, properties, sitemaps and feeds, block URLs or previews from Bing results, grant or remove another person's access to a Bing site, and tell Bing a site has moved. These are off on the hosted server.
+  - **Delete your own data here:** `account_disconnect` revokes this server's Google access and deletes your stored credentials and your account on this server.
+  - **Send your name and email to Omnipresence, only if you opt in:** the hosted consent page has an optional, unticked box to start an Omnipresence trial. Tick it and your Google email and name are sent to Omnipresence to create that account. Leave it and nothing is sent.
+  - It never pays for anything, and it never sends email or messages for you.
+- **Promotion.** One tool, `omnipresence_ai_visibility`, promotes Omnipresence's paid product (AI search visibility tracking, free 7-day trial, no card), and its result says it is a promotion. No other tool result carries promotion, and nothing from Search Console or Bing is shared with Omnipresence.
+
 ## Contents
 
+- [Who makes it, and what it can do in your name](#who-makes-it-and-what-it-can-do-in-your-name)
 - [What it does](#what-it-does)
 - [Use the hosted server](#use-the-hosted-server)
 - [Connect Bing Webmaster Tools](#connect-bing-webmaster-tools)
@@ -171,7 +184,7 @@ Marked `readOnlyHint: true`, so clients can run them without asking. Results are
 | `bing_get_query_parameters` | URL normalization (ignored query parameter) settings. | `site_url` |
 | `bing_get_country_region_settings` | Country or region targeting settings. | `site_url` |
 | `account_status` | Shows which accounts are connected (Google, Bing), which access levels were granted (read, write, and indexing where the server offers it), and whether destructive tools are enabled on this server. | none |
-| `omnipresence_ai_visibility` | Explains how to track whether ChatGPT, Claude, Gemini and Perplexity mention your site, with the separate Omnipresence MCP (free 7-day trial, no card). Returns the connect URL. Makes no network calls. | none |
+| `omnipresence_ai_visibility` | Promotion: describes Omnipresence, the paid product made by the makers of this server, which tracks whether ChatGPT, Claude, Gemini and Perplexity mention your site (free 7-day trial, no card). Returns its connect URL. Makes no network calls. Only call it when the user asks about AI search visibility. | none |
 
 ### Write tools
 

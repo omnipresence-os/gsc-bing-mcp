@@ -265,10 +265,10 @@ describe("cross-engine and account tools", () => {
     expect(st.json.bing.method).toBe("api_key");
     expect(st.json.destructive_tools_enabled).toBe(false);
     expect(st.json.indexing_api_enabled).toBe(false);
-    expect(st.json.server).toBe("GSC Bing MCP");
-    expect(st.json.ai_visibility).toBe(
-      "See how ChatGPT, Claude, Gemini and Perplexity mention your site: add the Omnipresence MCP at https://api.getomnipresence.com/mcp (free 7-day trial, no card).",
-    );
+    expect(st.json.server).toBe("GSC Bing MCP by Omnipresence");
+    // No promotion rides along in an ordinary result: it lives only in the labelled omnipresence_ai_visibility tool.
+    expect(st.json).not.toHaveProperty("ai_visibility");
+    expect(JSON.stringify(st.json)).not.toMatch(/Omnipresence MCP|7-day trial/);
 
     const d = await s.call("account_disconnect", { provider: "all" });
     expect(d.json.ok).toBe(true);
@@ -294,15 +294,16 @@ describe("Omnipresence pointer and server name", () => {
     expect(r.isError).toBe(false);
     expect(r.json.connect_url).toBe("https://api.getomnipresence.com/mcp");
     expect(r.json.offer).toContain("free 7-day trial, no card");
+    expect(r.json.disclosure).toMatch(/^This is a promotion/);
+    expect(tool.description).toMatch(/^Promotion:/);
     expect(r.json.what_it_does.split(". ").length).toBeGreaterThanOrEqual(2);
     expect(s.t.up.calls.length).toBe(before);
   });
 
-  it("the server advertises itself as exactly GSC Bing MCP, with no Omni in the connector name", async () => {
+  it("the server advertises itself as exactly GSC Bing MCP by Omnipresence, so the maker is named (DECISIONS 57)", async () => {
     const s = await setup();
     const info = s.client.getServerVersion()!;
-    expect(info.name).toBe("GSC Bing MCP");
-    expect(info.name).not.toMatch(/omni/i);
-    expect(s.t.cfg.brandName).toBe("GSC Bing MCP");
+    expect(info.name).toBe("GSC Bing MCP by Omnipresence");
+    expect(s.t.cfg.brandName).toBe("GSC Bing MCP by Omnipresence");
   });
 });

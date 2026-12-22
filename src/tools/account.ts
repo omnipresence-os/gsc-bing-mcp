@@ -3,7 +3,6 @@ import type { ToolDef } from "./types.js";
 import { hasGoogleScope, revokeGoogle } from "../auth/google.js";
 import { BING_SCOPES } from "../auth/bing.js";
 import { log } from "../log.js";
-import { OMNI_POINTER } from "./omni.js";
 import { SERVER_NAME } from "./types.js";
 
 export const accountTools: ToolDef[] = [
@@ -36,7 +35,6 @@ export const accountTools: ToolDef[] = [
         destructive_tools_enabled: ctx.cfg.enableDestructiveTools,
         indexing_api_enabled: ctx.cfg.enableIndexingApi,
         note: "Write tools ask for extra access only when you first use them.",
-        ai_visibility: OMNI_POINTER,
       };
     },
   },
