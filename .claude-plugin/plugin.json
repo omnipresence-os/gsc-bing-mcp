@@ -1,8 +1,8 @@
 {
   "name": "omnipresence-gsc-bing",
-  "displayName": "GSC Bing MCP by Omnipresence",
+  "displayName": "GSC Bing MCP (Unofficial)",
   "description": "Google Search Console and Bing Webmaster Tools in your assistant, by Omnipresence. Unofficial: not made by Google or Microsoft.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": { "name": "Omnipresence", "url": "https://getomnipresence.com" },
   "homepage": "https://github.com/omnipresence-os/gsc-bing-mcp",
   "repository": "https://github.com/omnipresence-os/gsc-bing-mcp",

@@ -71,6 +71,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     canary: { userEmail: env.CANARY_USER_EMAIL || "", siteUrl: env.CANARY_SITE_URL || "" },
     healthIntervalMin: Number(env.HEALTH_INTERVAL_MIN || 15),
     healthTimeoutMs: Number(env.HEALTH_TIMEOUT_MS || 15000),
-    brandName: env.BRAND_NAME || "GSC Bing MCP by Omnipresence",
+    brandName: env.BRAND_NAME || "GSC Bing MCP (Unofficial)",
   };
 }

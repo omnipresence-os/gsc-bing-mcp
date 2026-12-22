@@ -265,8 +265,8 @@ describe("cross-engine and account tools", () => {
     expect(st.json.bing.method).toBe("api_key");
     expect(st.json.destructive_tools_enabled).toBe(false);
     expect(st.json.indexing_api_enabled).toBe(false);
-    expect(st.json.server).toBe("GSC Bing MCP by Omnipresence");
-    // No promotion rides along in an ordinary result: it lives only in the labelled omnipresence_ai_visibility tool.
+    expect(st.json.server).toBe("GSC Bing MCP (Unofficial)");
+    // No promotion anywhere in a result (DECISIONS 59).
     expect(st.json).not.toHaveProperty("ai_visibility");
     expect(JSON.stringify(st.json)).not.toMatch(/Omnipresence MCP|7-day trial/);
 
@@ -283,27 +283,19 @@ describe("cross-engine and account tools", () => {
 });
 
 describe("Omnipresence pointer and server name", () => {
-  it("omnipresence_ai_visibility is read-only, returns the offer and connect URL, and makes no network call", async () => {
+  it("no tool promotes anything: the omnipresence_ai_visibility tool is gone (DECISIONS 59)", async () => {
     const s = await setup();
-    const tool = (await s.client.listTools()).tools.find((t) => t.name === "omnipresence_ai_visibility")!;
-    expect(tool).toBeDefined();
-    expect(tool.annotations?.readOnlyHint).toBe(true);
-    expect(tool.annotations?.destructiveHint).toBe(false);
-    const before = s.t.up.calls.length;
-    const r = await s.call("omnipresence_ai_visibility");
-    expect(r.isError).toBe(false);
-    expect(r.json.connect_url).toBe("https://api.getomnipresence.com/mcp");
-    expect(r.json.offer).toContain("free 7-day trial, no card");
-    expect(r.json.disclosure).toMatch(/^This is a promotion/);
-    expect(tool.description).toMatch(/^Promotion:/);
-    expect(r.json.what_it_does.split(". ").length).toBeGreaterThanOrEqual(2);
-    expect(s.t.up.calls.length).toBe(before);
+    const names = (await s.client.listTools()).tools.map((x) => x.name);
+    expect(names).not.toContain("omnipresence_ai_visibility");
+    expect(names.filter((n) => n.startsWith("omnipresence_"))).toEqual([]);
+    const all = JSON.stringify((await s.client.listTools()).tools);
+    expect(all).not.toMatch(/Promotion:|7-day trial|api\.getomnipresence\.com\/mcp/);
   });
 
-  it("the server advertises itself as exactly GSC Bing MCP by Omnipresence, so the maker is named (DECISIONS 57)", async () => {
+  it("the server advertises itself as exactly GSC Bing MCP (Unofficial), so nobody takes it for Google's or Microsoft's (DECISIONS 59)", async () => {
     const s = await setup();
     const info = s.client.getServerVersion()!;
-    expect(info.name).toBe("GSC Bing MCP by Omnipresence");
-    expect(s.t.cfg.brandName).toBe("GSC Bing MCP by Omnipresence");
+    expect(info.name).toBe("GSC Bing MCP (Unofficial)");
+    expect(s.t.cfg.brandName).toBe("GSC Bing MCP (Unofficial)");
   });
 });

@@ -6,13 +6,12 @@ import { analysisTools } from "./analysis/index.js";
 import { bingTools } from "./bing/index.js";
 import { crossTools } from "./cross.js";
 import { accountTools } from "./account.js";
-import { omniTools } from "./omni.js";
 import { UserCache } from "../cache.js";
 import { NeedsConsentError } from "../auth/providers.js";
 import { ApiError } from "../apis/gsc.js";
 import { errInfo, log } from "../log.js";
 
-export const ALL_TOOLS: ToolDef[] = [...gscTools, ...analysisTools, ...bingTools, ...crossTools, ...accountTools, ...omniTools];
+export const ALL_TOOLS: ToolDef[] = [...gscTools, ...analysisTools, ...bingTools, ...crossTools, ...accountTools];
 
 export { SERVER_NAME } from "./types.js";
 import { SERVER_NAME } from "./types.js";

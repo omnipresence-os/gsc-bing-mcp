@@ -11,7 +11,7 @@ import type { UserCache } from "../cache.js";
 /** Name the MCP server advertises to clients (the connector name). Exactly this, everywhere (DECISIONS 51). */
 // "by Omnipresence" names the maker, so nobody takes it for a Google or Microsoft
 // product (Anthropic directory review, 2026-12-19).
-export const SERVER_NAME = "GSC Bing MCP by Omnipresence";
+export const SERVER_NAME = "GSC Bing MCP (Unofficial)";
 
 /** read: no side effects. write: additive or reversible change. destructive: deletes, removes or hides. */
 export type Access = "read" | "write" | "destructive";
